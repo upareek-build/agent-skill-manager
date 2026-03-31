@@ -1,0 +1,221 @@
+{
+  "updatedAt": "2026-03-28T00:00:00Z",
+  "repos": [
+    {
+      "source": "github:anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "owner": "anthropics",
+      "repo": "skills",
+      "description": "Official Agent Skills from Anthropic",
+      "maintainer": "@anthropics",
+      "enabled": true
+    },
+    {
+      "source": "github:obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "owner": "obra",
+      "repo": "superpowers",
+      "description": "Agentic skills framework & development methodology",
+      "maintainer": "@obra",
+      "enabled": true
+    },
+    {
+      "source": "github:affaan-m/everything-claude-code",
+      "url": "https://github.com/affaan-m/everything-claude-code",
+      "owner": "affaan-m",
+      "repo": "everything-claude-code",
+      "description": "Performance optimization system for Claude Code, Codex, and beyond",
+      "maintainer": "@affaan-m",
+      "enabled": true
+    },
+    {
+      "source": "github:nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "owner": "nextlevelbuilder",
+      "repo": "ui-ux-pro-max-skill",
+      "description": "Design intelligence for building professional UI/UX",
+      "maintainer": "@nextlevelbuilder",
+      "enabled": true
+    },
+    {
+      "source": "github:sickn33/antigravity-awesome-skills",
+      "url": "https://github.com/sickn33/antigravity-awesome-skills",
+      "owner": "sickn33",
+      "repo": "antigravity-awesome-skills",
+      "description": "1,000+ battle-tested skills for Claude Code, Cursor, and more",
+      "maintainer": "@sickn33",
+      "enabled": true
+    },
+    {
+      "source": "github:coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "description": "Marketing skills — CRO, copywriting, SEO, analytics, growth",
+      "maintainer": "@coreyhaines31",
+      "enabled": true
+    },
+    {
+      "source": "github:Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "owner": "Leonxlnx",
+      "repo": "taste-skill",
+      "description": "Gives your AI good taste — stops generic, boring output",
+      "maintainer": "@Leonxlnx",
+      "enabled": true
+    },
+    {
+      "source": "github:Affitor/affiliate-skills",
+      "url": "https://github.com/Affitor/affiliate-skills",
+      "owner": "Affitor",
+      "repo": "affiliate-skills",
+      "description": "Full affiliate marketing funnel: research to deploy",
+      "maintainer": "@Affitor",
+      "enabled": true
+    },
+    {
+      "source": "github:luongnv89/skills",
+      "url": "https://github.com/luongnv89/skills",
+      "owner": "luongnv89",
+      "repo": "skills",
+      "description": "Reusable skills to supercharge your AI agents",
+      "maintainer": "@luongnv89",
+      "enabled": true
+    },
+    {
+      "source": "github:MiniMax-AI/skills",
+      "url": "https://github.com/MiniMax-AI/skills",
+      "owner": "MiniMax-AI",
+      "repo": "skills",
+      "description": "Agent skills from MiniMax AI",
+      "maintainer": "@MiniMax-AI",
+      "enabled": true
+    },
+    {
+      "source": "github:slavingia/skills",
+      "url": "https://github.com/slavingia/skills",
+      "owner": "slavingia",
+      "repo": "skills",
+      "description": "Claude Code skills based on The Minimalist Entrepreneur",
+      "maintainer": "@slavingia",
+      "enabled": true
+    },
+    {
+      "source": "github:kemiljk/fluid-design",
+      "url": "https://github.com/kemiljk/fluid-design",
+      "owner": "kemiljk",
+      "repo": "fluid-design",
+      "description": "10 principles for building fluid, physics-based interfaces",
+      "maintainer": "@kemiljk",
+      "enabled": true
+    },
+    {
+      "source": "github:Eronred/aso-skills",
+      "url": "https://github.com/Eronred/aso-skills",
+      "owner": "Eronred",
+      "repo": "aso-skills",
+      "description": "ASO and mobile app marketing skills for growth teams",
+      "maintainer": "@Eronred",
+      "enabled": true
+    },
+    {
+      "source": "github:mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "owner": "mattpocock",
+      "repo": "skills",
+      "description": "Personal skills directory from TypeScript educator Matt Pocock",
+      "maintainer": "@mattpocock",
+      "enabled": true
+    },
+    {
+      "source": "github:kepano/obsidian-skills",
+      "url": "https://github.com/kepano/obsidian-skills",
+      "owner": "kepano",
+      "repo": "obsidian-skills",
+      "description": "Agent skills for Obsidian — Markdown, Bases, JSON Canvas, and CLI",
+      "maintainer": "@kepano",
+      "enabled": true
+    },
+    {
+      "source": "github:Galaxy-Dawn/claude-scholar",
+      "url": "https://github.com/Galaxy-Dawn/claude-scholar",
+      "owner": "Galaxy-Dawn",
+      "repo": "claude-scholar",
+      "description": "Semi-automated research assistant for academic research",
+      "maintainer": "@Galaxy-Dawn",
+      "enabled": true
+    },
+    {
+      "source": "github:himself65/finance-skills",
+      "url": "https://github.com/himself65/finance-skills",
+      "owner": "himself65",
+      "repo": "finance-skills",
+      "description": "Finance-domain skills for AI agents",
+      "maintainer": "@himself65",
+      "enabled": true
+    },
+    {
+      "source": "github:Master-cai/Research-Paper-Writing-Skills",
+      "url": "https://github.com/Master-cai/Research-Paper-Writing-Skills",
+      "owner": "Master-cai",
+      "repo": "Research-Paper-Writing-Skills",
+      "description": "Skill package for ML/CV/NLP paper writing, curated from Prof. Peng Sida's open notes",
+      "maintainer": "@Master-cai",
+      "enabled": true
+    },
+    {
+      "source": "github:bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "owner": "bytedance",
+      "repo": "deer-flow",
+      "description": "Multi-agent orchestration framework with skill generation and deployment (integrates with DeerFlow platform API)",
+      "maintainer": "@bytedance",
+      "enabled": true
+    },
+    {
+      "source": "github:GPTomics/bioSkills",
+      "url": "https://github.com/GPTomics/bioSkills",
+      "owner": "GPTomics",
+      "repo": "bioSkills",
+      "description": "Bioinformatics and genomics analysis skills for Claude",
+      "maintainer": "@GPTomics",
+      "enabled": true
+    },
+    {
+      "source": "github:K-Dense-AI/claude-scientific-skills",
+      "url": "https://github.com/K-Dense-AI/claude-scientific-skills",
+      "owner": "K-Dense-AI",
+      "repo": "claude-scientific-skills",
+      "description": "Scientific computing and research skills for Claude agents",
+      "maintainer": "@K-Dense-AI",
+      "enabled": true
+    },
+    {
+      "source": "github:github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot",
+      "owner": "github",
+      "repo": "awesome-copilot",
+      "description": "Curated collection of GitHub Copilot skills and patterns",
+      "maintainer": "@github",
+      "enabled": true
+    },
+    {
+      "source": "github:alirezarezvani/claude-skills",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "owner": "alirezarezvani",
+      "repo": "claude-skills",
+      "description": "+192 Claude Code skills & agent plugins for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory.",
+      "maintainer": "@alirezarezvani",
+      "enabled": true
+    },
+    {
+      "source": "github:Imbad0202/academic-research-skills",
+      "url": "https://github.com/Imbad0202/academic-research-skills",
+      "owner": "Imbad0202",
+      "repo": "academic-research-skills",
+      "description": "Academic and research-oriented workflow skills for students and researchers",
+      "maintainer": "@Imbad0202",
+      "enabled": true
+    }
+  ]
+}
