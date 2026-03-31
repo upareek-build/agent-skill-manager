@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-33TXRCFMWM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-33TXRCFMWM');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASM Skill Catalog — Agent Skill Manager</title>
+  <meta name="description" content="Browse, search, and install 2,800+ agent skills for Claude Code, Codex, and more. The official skill catalog for agent-skill-manager (asm).">
+  <link rel="canonical" href="https://luongnv.com/asm/">
+  <meta property="og:title" content="ASM Skill Catalog — Agent Skill Manager">
+  <meta property="og:description" content="Browse, search, and install 2,800+ agent skills for Claude Code, Codex, and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luongnv.com/asm/">
+  <meta property="og:image" content="https://luongnv.com/asm/assets/og-image.svg">
+  <meta property="og:site_name" content="ASM Skill Catalog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ASM Skill Catalog — Agent Skill Manager">
+  <meta name="twitter:description" content="Browse, search, and install 2,800+ agent skills for Claude Code, Codex, and more.">
+  <meta name="twitter:image" content="https://luongnv.com/asm/assets/og-image.svg">
+  <meta name="twitter:image:alt" content="ASM Skill Catalog — 2,800+ agent skills for AI coding agents">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+
+/* ─── Theme (Dark — default) ────────────────────────────────────────────── */
+:root {
+  --brand: #00ff41;
+  --brand-dim: #00cc33;
+  --brand-glow: rgba(0, 255, 65, 0.12);
+  --bg: #0a0a0f;
+  --bg-card: #12131a;
+  --bg-card-hover: #181924;
+  --bg-surface: #16171f;
+  --bg-input: #0e0f14;
+  --text: #e0e0e8;
+  --text-dim: #8888a0;
+  --text-muted: #555568;
+  --border: #1e1f2e;
+  --border-focus: rgba(0, 255, 65, 0.35);
+  --yellow: #e0af68;
+  --header-bg: rgba(10, 10, 15, 0.92);
+  --modal-overlay: rgba(0, 0, 0, 0.75);
+  --logo-center-fill: #0a0a0a;
+  --verified: #60a5fa;
+  --verified-bg: rgba(96, 165, 250, 0.1);
+  --tag-fixed: #7aa2f7;
+  --tag-fixed-bg: rgba(122, 162, 247, 0.08);
+  --badge-cat-bg: rgba(0, 255, 65, 0.06);
+  --tag-added-bg: rgba(0, 255, 65, 0.08);
+  --warn-bg: rgba(224, 175, 104, 0.1);
+  --tag-changed-bg: rgba(224, 175, 104, 0.08);
+  --scrollbar-thumb-hover: var(--text-muted);
+  --radius: 8px;
+  --radius-sm: 4px;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ─── Theme (Light) ─────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --brand: #008f24;
+  --brand-dim: #006f1c;
+  --brand-glow: rgba(0, 143, 36, 0.10);
+  --bg: #f5f6f8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f1f4;
+  --bg-surface: #ebedf0;
+  --bg-input: #ffffff;
+  --text: #1a1a2e;
+  --text-dim: #4a4a68;
+  --text-muted: #656578;
+  --border: #d8dae0;
+  --border-focus: rgba(0, 143, 36, 0.35);
+  --yellow: #b8860b;
+  --header-bg: rgba(245, 246, 248, 0.92);
+  --modal-overlay: rgba(0, 0, 0, 0.45);
+  --logo-center-fill: #f5f6f8;
+  --verified: #2563eb;
+  --verified-bg: rgba(37, 99, 235, 0.1);
+  --tag-fixed: #2563eb;
+  --tag-fixed-bg: rgba(37, 99, 235, 0.08);
+  --badge-cat-bg: rgba(0, 143, 36, 0.06);
+  --tag-added-bg: rgba(0, 143, 36, 0.08);
+  --warn-bg: rgba(184, 134, 11, 0.1);
+  --tag-changed-bg: rgba(184, 134, 11, 0.08);
+  --scrollbar-thumb-hover: #aaa;
+}
+
+/* ─── Body ──────────────────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Header ────────────────────────────────────────────────────────────── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark { width: 32px; height: 32px; }
+.site-title {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.site-title span { color: var(--brand); }
+.header-left a { text-decoration: none; }
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-link:hover { color: var(--brand); background: var(--brand-glow); text-decoration: none; }
+.nav-link.active { color: var(--brand); background: var(--brand-glow); font-weight: 600; }
+.nav-sep { color: var(--border); font-size: 14px; }
+.header-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gh-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, color 0.15s;
+}
+.gh-link:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+.gh-link svg { width: 16px; height: 16px; }
+.gh-stars {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brand);
+  display: none;
+}
+.gh-stars.visible { display: inline; }
+.gh-stars::before { content: "\2605 "; }
+
+/* ─── Hero ──────────────────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 48px 24px 32px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.hero h1 .accent { color: var(--brand); }
+.hero p {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.stat {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.stat strong {
+  color: var(--brand);
+  font-size: 20px;
+  display: block;
+}
+
+/* ─── Search ────────────────────────────────────────────────────────────── */
+.search-box {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto 12px;
+}
+.search-box svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15px;
+  font-family: var(--font-mono);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-input::placeholder { color: var(--text-muted); }
+.search-clear {
+  position: absolute;
+  right: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.search-clear:hover { color: var(--text); }
+.search-clear.hidden { display: none; }
+.search-spinner {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+.search-spinner.hidden { display: none; }
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+.search-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+/* ─── Controls ──────────────────────────────────────────────────────────── */
+.controls {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.cat-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.cat-btn:hover { border-color: var(--text-muted); color: var(--text); }
+.cat-btn.active {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-glow);
+  font-weight: 700;
+  box-shadow: 0 0 8px var(--brand-glow);
+  border-width: 2px;
+  padding: 4px 11px;
+}
+.cat-btn .count {
+  font-size: 10px;
+  opacity: 0.6;
+  margin-left: 4px;
+}
+.category-tabs.collapsed .cat-btn.overflow { display: none; }
+.cat-toggle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 12px;
+  border: 1px dashed var(--text-muted);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.cat-toggle:hover { border-color: var(--brand); color: var(--brand); }
+
+.filter-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.filter-select {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  cursor: pointer;
+  outline: none;
+}
+.filter-select:focus { border-color: var(--brand); }
+.result-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+}
+.filter-check input[type="checkbox"] {
+  accent-color: var(--verified);
+  cursor: pointer;
+}
+
+/* ─── Grid ──────────────────────────────────────────────────────────────── */
+.skill-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+}
+
+/* ─── Card ──────────────────────────────────────────────────────────────── */
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skill-card:hover {
+  border-color: var(--brand-dim);
+  box-shadow: 0 0 20px var(--brand-glow);
+  transform: translateY(-1px);
+}
+.skill-card.official {
+  border-left: 3px solid var(--brand);
+}
+.badge-official {
+  color: var(--brand);
+  background: var(--brand-glow);
+  font-weight: 600;
+}
+.badge-verified {
+  color: var(--verified);
+  background: var(--verified-bg);
+  font-weight: 600;
+}
+.skill-card.verified {
+  border-left: 3px solid var(--verified);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.skill-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  word-break: break-word;
+}
+.skill-repo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 45%;
+}
+.skill-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.badge-cat { color: var(--brand-dim); background: var(--badge-cat-bg); }
+.badge-warn {
+  color: var(--yellow);
+  background: var(--warn-bg);
+  position: relative;
+  cursor: help;
+}
+.badge-warn:focus::after, .badge-warn:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+}
+.badge-warn:focus { outline: none; }
+.skill-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ─── Install Bar (on card) ─────────────────────────────────────────────── */
+.install-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  margin-top: 4px;
+}
+.install-cmd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  user-select: all;
+}
+.copy-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+.copy-btn.copied { border-color: var(--brand); color: var(--brand); }
+
+/* ─── Modal ─────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+.modal-close {
+  float: right;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--text); }
+.modal-name {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 4px;
+  padding-right: 32px;
+}
+.modal-repo {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+.modal-desc {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.modal-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.meta-label {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.meta-value { color: var(--text-dim); }
+.modal-install {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.modal-install code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--brand);
+  flex: 1;
+  user-select: all;
+  word-break: break-all;
+}
+.modal-install .copy-btn { font-size: 12px; padding: 5px 12px; }
+.modal-skill-link {
+  margin-top: 12px;
+  text-align: center;
+}
+.modal-skill-link a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--brand);
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  transition: all 0.15s;
+}
+.modal-skill-link a:hover {
+  border-color: var(--brand);
+  background: var(--brand-glow);
+  text-decoration: none;
+}
+
+/* ─── Pagination ────────────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 24px;
+}
+.page-btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.page-btn:hover { border-color: var(--text-muted); color: var(--text); }
+.page-btn.active { border-color: var(--brand); color: var(--brand); background: var(--brand-glow); }
+.page-btn:disabled { opacity: 0.3; cursor: default; }
+.page-ellipsis {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────── */
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Empty State ───────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  grid-column: 1 / -1;
+}
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.empty-state .empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+
+/* ─── Loading ───────────────────────────────────────────────────────────── */
+.loading-state {
+  text-align: center;
+  padding: 60px 24px;
+}
+.loading-state p {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.loading-state p { animation: pulse 1.5s ease-in-out infinite; }
+
+/* ─── Page Visibility ──────────────────────────────────────────────────── */
+#page-catalog.hidden { display: none; }
+
+/* ─── Page Content (Docs / Best Practices / Changelog) ────────────────── */
+.page-content {
+  display: none;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+.page-content.active { display: block; }
+.page-content h1 {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.page-content h2 {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+.page-content h3 {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+.page-content p {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.page-content ul, .page-content ol {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+  padding-left: 24px;
+}
+.page-content li { margin-bottom: 4px; }
+.page-content code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-surface);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--brand);
+}
+.page-content pre {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  position: relative;
+}
+.pre-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  opacity: 0;
+}
+.page-content pre:hover .pre-copy-btn { opacity: 1; }
+.pre-copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+.pre-copy-btn.copied { border-color: var(--brand); color: var(--brand); opacity: 1; }
+.page-content pre code {
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+.page-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.page-content th {
+  font-family: var(--font-mono);
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+}
+.page-content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.page-content td code { font-size: 12px; }
+.page-content .doc-section {
+  margin-bottom: 32px;
+}
+.page-content .back-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.page-content .back-link:hover { text-decoration: underline; }
+/* Changelog-specific */
+.changelog-version {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-top: 32px;
+  margin-bottom: 4px;
+}
+.changelog-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.changelog-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+.changelog-tag.added { color: var(--brand); background: var(--tag-added-bg); }
+.changelog-tag.changed { color: var(--yellow); background: var(--tag-changed-bg); }
+.changelog-tag.fixed { color: var(--tag-fixed); background: var(--tag-fixed-bg); }
+
+/* Acknowledgements-specific */
+.contributor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.contributor-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, background 0.15s;
+}
+.contributor-card:hover {
+  border-color: var(--brand);
+  background: var(--bg-card-hover);
+}
+.contributor-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.contributor-info { flex: 1; min-width: 0; }
+.contributor-handle {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+}
+.contributor-handle:hover { text-decoration: underline; }
+.contributor-prs {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.contributor-prs a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg-surface);
+  transition: color 0.15s, background 0.15s;
+}
+.contributor-prs a:hover { color: var(--brand); background: var(--brand-glow); text-decoration: none; }
+.contributor-stats {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.dep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.dep-card {
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, background 0.15s;
+}
+.dep-card:hover {
+  border-color: var(--brand);
+  background: var(--bg-card-hover);
+}
+.dep-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+}
+.dep-name:hover { text-decoration: underline; }
+.dep-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+.dep-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ─── Theme Toggle ─────────────────────────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--brand); color: var(--brand); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+/* ─── Light theme refinements ──────────────────────────────────────────── */
+[data-theme="light"] .skill-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+[data-theme="light"] .skill-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+[data-theme="light"] .modal {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ─── Responsive: Tablet (768px) ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero { padding: 32px 16px 24px; }
+  .hero h1 { font-size: 22px; }
+  .hero p { font-size: 14px; }
+  .stats-row { gap: 16px; }
+  .stat strong { font-size: 16px; }
+  .skill-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    padding: 0 12px 24px;
+  }
+  .site-header { padding: 12px 16px; flex-wrap: wrap; }
+  .controls { padding: 0 12px; }
+  .site-title { font-size: 14px; }
+  .header-nav { margin-left: 4px; gap: 2px; }
+  .nav-link { font-size: 11px; padding: 3px 6px; min-height: 44px; display: inline-flex; align-items: center; }
+  .gh-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .theme-toggle { width: 44px; height: 44px; }
+  .header-version { display: none; }
+  .page-content { padding: 24px 16px 32px; }
+  .modal { margin: 12px; padding: 16px; }
+  .site-footer p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+}
+
+/* ─── Responsive: Large phones (480px) ─────────────────────────────────── */
+@media (max-width: 480px) {
+  .site-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .header-left {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+  .logo-mark { width: 26px; height: 26px; flex-shrink: 0; }
+  .site-title { font-size: 13px; }
+  .header-nav { margin-left: 2px; gap: 1px; }
+  .nav-link { font-size: 12px; padding: 3px 5px; min-height: 44px; display: inline-flex; align-items: center; }
+  .header-right { gap: 8px; }
+  .gh-link { padding: 5px 8px; font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
+  .gh-link span.gh-stars { display: none !important; }
+  .theme-toggle { width: 44px; height: 44px; }
+  .theme-toggle svg { width: 16px; height: 16px; }
+
+  .hero { padding: 24px 12px 20px; }
+  .hero h1 { font-size: 20px; }
+  .hero p { font-size: 13px; margin-bottom: 16px; }
+  .stats-row { gap: 12px; margin-bottom: 16px; }
+  .stat { font-size: 12px; }
+  .stat strong { font-size: 15px; }
+  .search-box { margin: 0 auto 8px; }
+  .search-input { font-size: 14px; padding: 10px 12px 10px 36px; }
+  .search-box svg { left: 12px; }
+
+  .controls { padding: 0 10px; }
+  .category-tabs { gap: 4px; margin-bottom: 10px; }
+  .cat-btn { font-size: 12px; padding: 4px 10px; min-height: 44px; }
+  .cat-btn.active { padding: 3px 9px; min-height: 44px; }
+  .cat-toggle { font-size: 12px; padding: 4px 10px; }
+
+  .filter-row {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-select { font-size: 11px; padding: 5px 8px; max-width: 140px; }
+  .filter-check { font-size: 11px; }
+  .result-count { font-size: 11px; }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+    padding: 0 10px 20px;
+    gap: 10px;
+  }
+  .skill-card { padding: 14px; gap: 6px; }
+  .card-header { gap: 6px; }
+  .skill-name { font-size: 13px; }
+  .skill-repo { font-size: 12px; }
+  .skill-desc { font-size: 12px; }
+  .badge { font-size: 12px; padding: 2px 6px; }
+  .skill-version { font-size: 12px; }
+  .install-bar { padding: 3px 6px; gap: 4px; }
+  .install-cmd { font-size: 12px; }
+  .copy-btn { font-size: 12px; padding: 2px 6px; min-height: 44px; }
+
+  .modal-overlay { padding: 12px; }
+  .modal { margin: 0; padding: 16px; max-height: 90vh; }
+  .modal-name { font-size: 17px; padding-right: 28px; }
+  .modal-repo { font-size: 12px; }
+  .modal-desc { font-size: 13px; }
+  .modal-meta { gap: 4px 12px; font-size: 12px; }
+  .modal-install { padding: 10px 12px; gap: 8px; }
+  .modal-install code { font-size: 12px; }
+
+  .pagination { padding: 16px 10px; gap: 4px; }
+  .page-btn { font-size: 12px; padding: 5px 10px; min-height: 44px; }
+  .search-clear { min-height: 44px; min-width: 44px; }
+
+  .site-footer { padding: 16px 12px; font-size: 12px; }
+  .site-footer p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .site-footer code { font-size: 12px; }
+
+  .page-content { padding: 20px 12px 28px; }
+  .page-content h1 { font-size: 20px; }
+  .page-content h2 { font-size: 16px; }
+  .page-content pre { padding: 12px; }
+  .contributor-grid { grid-template-columns: 1fr; }
+  .dep-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── Responsive: Small phones (375px) ─────────────────────────────────── */
+@media (max-width: 375px) {
+  .site-header {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .logo-mark { width: 22px; height: 22px; }
+  .site-title { font-size: 12px; }
+  .nav-link { font-size: 12px; padding: 2px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+  .gh-link { padding: 4px 6px; font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
+  .gh-link svg { width: 14px; height: 14px; }
+  .gh-link span:not(.gh-stars) { display: none; }
+  .theme-toggle { width: 44px; height: 44px; }
+
+  .hero { padding: 20px 10px 16px; }
+  .hero h1 { font-size: 18px; }
+  .hero p { font-size: 12px; margin-bottom: 12px; }
+  .stats-row { gap: 10px; margin-bottom: 12px; }
+  .stat { font-size: 12px; }
+  .stat strong { font-size: 14px; }
+  .search-input { font-size: 13px; padding: 9px 10px 9px 34px; }
+
+  .controls { padding: 0 8px; }
+  .category-tabs { gap: 3px; }
+  .cat-btn { font-size: 12px; padding: 3px 8px; min-height: 44px; }
+  .cat-btn.active { padding: 2px 7px; min-height: 44px; }
+  .cat-toggle { font-size: 12px; padding: 3px 8px; }
+  .filter-row { gap: 6px; }
+  .filter-select { font-size: 12px; padding: 4px 6px; max-width: 120px; }
+  .filter-check { font-size: 12px; gap: 4px; }
+  .result-count { font-size: 12px; }
+
+  .skill-grid { padding: 0 8px 16px; gap: 8px; }
+  .skill-card { padding: 12px; }
+  .skill-name { font-size: 12px; }
+  .skill-desc { font-size: 12px; -webkit-line-clamp: 3; }
+  .card-footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .badge-row { gap: 3px; }
+  .install-cmd { font-size: 12px; }
+
+  .modal { padding: 14px; }
+  .modal-name { font-size: 15px; }
+  .modal-install { flex-direction: column; align-items: stretch; gap: 8px; }
+  .modal-install code { word-break: break-all; text-align: center; }
+  .modal-install .copy-btn { align-self: center; }
+
+  .pagination { padding: 12px 8px; }
+  .page-btn { font-size: 12px; padding: 4px 8px; min-height: 44px; }
+  .copy-btn { min-height: 44px; }
+  .search-clear { min-height: 44px; min-width: 44px; }
+
+  .site-footer { padding: 12px 10px; font-size: 12px; }
+  .page-content { padding: 16px 10px 24px; }
+  .page-content h1 { font-size: 18px; }
+}
+
+/* ─── Responsive: Extra-small phones (320px) ───────────────────────────── */
+@media (max-width: 320px) {
+  .site-header { padding: 6px 8px; }
+  .header-left { gap: 4px; }
+  .logo-mark { width: 20px; height: 20px; }
+  .site-title { font-size: 12px; }
+  .header-nav { display: none; }
+  .header-right { gap: 6px; }
+  .gh-link { padding: 3px 5px; min-height: 44px; display: inline-flex; align-items: center; }
+  .theme-toggle { width: 44px; height: 44px; }
+
+  .hero { padding: 16px 8px 12px; }
+  .hero h1 { font-size: 16px; }
+  .hero p { font-size: 12px; }
+  .stats-row { gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .stat { font-size: 12px; }
+  .stat strong { font-size: 13px; }
+  .search-input { font-size: 12px; padding: 8px 8px 8px 30px; }
+  .search-box svg { left: 10px; width: 14px; height: 14px; }
+
+  .controls { padding: 0 6px; }
+  .category-tabs { gap: 2px; }
+  .cat-btn { font-size: 12px; padding: 2px 6px; min-height: 44px; }
+  .cat-btn.active { padding: 1px 5px; min-height: 44px; }
+  .filter-row { flex-direction: column; gap: 6px; }
+  .filter-select { max-width: 100%; width: 100%; }
+
+  .skill-grid { padding: 0 6px 12px; gap: 6px; }
+  .skill-card { padding: 10px; }
+
+  .modal { padding: 12px; }
+  .modal-name { font-size: 14px; }
+  .modal-meta { grid-template-columns: 1fr; gap: 4px; }
+
+  .page-btn { min-height: 44px; }
+  .copy-btn { min-height: 44px; }
+  .search-clear { min-height: 44px; min-width: 44px; }
+  .filter-select { font-size: 12px; }
+
+  .page-content { padding: 12px 8px 20px; }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ASM Skill Catalog",
+        "url": "https://luongnv.com/asm/",
+        "description": "Browse, search, and install 2,800+ agent skills for Claude Code, Codex, and more.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://luongnv.com/asm/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Agent Skill Manager",
+        "url": "https://github.com/luongnv89/agent-skill-manager",
+        "logo": "https://luongnv.com/asm/assets/favicon.svg",
+        "sameAs": [
+          "https://github.com/luongnv89/agent-skill-manager"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "agent-skill-manager",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "description": "CLI tool to browse, search, and install 2,800+ agent skills for AI coding agents like Claude Code and Codex.",
+        "url": "https://luongnv.com/asm/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    // Early theme application to prevent flash of wrong theme
+    (function() {
+      var s = localStorage.getItem('asm-theme');
+      var theme;
+      if (s === 'light' || s === 'dark') {
+        theme = s;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        theme = 'light';
+      } else {
+        theme = 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ─── Header ──────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-left">
+    <svg class="logo-mark" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--brand)">
+      <line x1="8" y1="6.2" x2="8" y2="2" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="9.5" y1="7" x2="13" y2="3.5" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="9.5" y1="9" x2="13" y2="12.5" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="8" y1="9.8" x2="8" y2="14" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="6.5" y1="9" x2="3" y2="12.5" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="6.5" y1="7" x2="3" y2="3.5" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="8" cy="8" r="2.4" style="fill: var(--logo-center-fill)" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="8" cy="8" r="0.8" fill="currentColor"/>
+      <rect x="6.8" y="0.6" width="2.4" height="2.4" fill="currentColor" rx="0.6"/>
+      <circle cx="13.4" cy="3.2" r="1.3" fill="currentColor"/>
+      <circle cx="13.4" cy="12.8" r="1.3" fill="currentColor"/>
+      <rect x="6.8" y="13" width="2.4" height="2.4" fill="currentColor" rx="0.6"/>
+      <polygon points="3,12.8 4.3,11.5 5.6,12.8 4.3,14.1" fill="currentColor"/>
+      <circle cx="2.6" cy="3.2" r="1.3" fill="currentColor" opacity="0.7"/>
+    </svg>
+    <a href="#" class="site-title" onclick="navigateTo('catalog');return false;">asm <span>catalog</span></a>
+    <nav class="header-nav">
+      <a class="nav-link active" href="#" data-page="catalog" onclick="navigateTo('catalog');return false;">Skills</a>
+      <a class="nav-link" href="#docs" data-page="docs" onclick="navigateTo('docs');return false;">Docs</a>
+      <a class="nav-link" href="#best-practices" data-page="best-practices" onclick="navigateTo('best-practices');return false;">Best Practices</a>
+      <a class="nav-link" href="#changelog" data-page="changelog" onclick="navigateTo('changelog');return false;">Changelog</a>
+      <a class="nav-link" href="#acknowledgements" data-page="acknowledgements" onclick="navigateTo('acknowledgements');return false;">Thanks</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <span class="header-version" id="header-version"></span>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" aria-pressed="false" title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.78a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.71a1 1 0 010-1.41zM18 9a1 1 0 110 2h-1a1 1 0 110-2h1zM3 9a1 1 0 110 2H2a1 1 0 110-2h1zm13.93 5.51a1 1 0 01-.02 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.43-.01zM4.78 14.51a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm0-12a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.002 8.002 0 1010.586 10.586z"/></svg>
+    </button>
+    <a class="gh-link" href="https://github.com/luongnv89/agent-skill-manager" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span id="gh-stars" class="gh-stars"></span>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<!-- ─── Catalog Page ────────────────────────────────────────────────────── -->
+<div id="page-catalog">
+
+<!-- ─── Hero ────────────────────────────────────────────────────────────── -->
+<div class="hero">
+  <h1>Find the perfect <span class="accent">skill</span></h1>
+  <p>Browse and install agent skills for Claude Code, Codex, and more</p>
+  <div class="stats-row">
+    <div class="stat"><strong id="total-skills">—</strong>skills</div>
+    <div class="stat"><strong id="total-repos">—</strong>repos</div>
+    <div class="stat"><strong id="total-categories">—</strong>categories</div>
+  </div>
+  <div class="search-box">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L15 15" stroke-linecap="round"/></svg>
+    <input type="search" class="search-input" id="search-input" placeholder="Loading catalog..." autocomplete="off" disabled>
+    <button class="search-clear hidden" id="search-clear" aria-label="Clear search">&times;</button>
+    <span class="search-spinner" id="search-spinner"></span>
+  </div>
+</div>
+
+<!-- ─── Controls ────────────────────────────────────────────────────────── -->
+<div class="controls">
+  <div class="category-tabs" id="category-tabs"></div>
+  <div class="filter-row">
+    <select class="filter-select" id="repo-filter">
+      <option value="all">All Repos</option>
+    </select>
+    <label class="filter-check" title="Show only skills that passed verification checks">
+      <input type="checkbox" id="verified-filter"> Verified only
+    </label>
+    <span class="result-count" id="result-count"></span>
+  </div>
+</div>
+
+<!-- ─── Grid ────────────────────────────────────────────────────────────── -->
+<div class="skill-grid" id="skill-grid">
+  <div class="loading-state">
+    <p>Loading skill catalog...</p>
+  </div>
+</div>
+
+<!-- ─── Pagination ──────────────────────────────────────────────────────── -->
+<div class="pagination" id="pagination"></div>
+
+
+</div><!-- /page-catalog -->
+
+<!-- ─── Docs Page ──────────────────────────────────────────────────────── -->
+<div id="page-docs" class="page-content"></div>
+
+<!-- ─── Best Practices Page ────────────────────────────────────────────── -->
+<div id="page-best-practices" class="page-content"></div>
+
+<!-- ─── Changelog Page ─────────────────────────────────────────────────── -->
+<div id="page-changelog" class="page-content"></div>
+
+<!-- ─── Acknowledgements Page ─────────────────────────────────────────── -->
+<div id="page-acknowledgements" class="page-content"></div>
+
+<!-- ─── Modal ───────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div id="modal-content" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p>
+    <a href="https://github.com/luongnv89/agent-skill-manager">agent-skill-manager</a>
+    — Install: <code style="color:var(--brand)">npm i -g agent-skill-manager</code>
+    <button class="copy-btn" data-cmd="npm i -g agent-skill-manager" onclick="copyCmd(this)" style="margin-left:4px;font-size:10px;padding:2px 6px;">copy</button>
+    — Catalog generated <span id="generated-at"></span>
+  </p>
+</footer>
+
+<script>
+// ─── Theme ─────────────────────────────────────────────────────────────────
+(function initTheme() {
+  var stored = localStorage.getItem('asm-theme');
+  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  var theme;
+  if (stored === 'light' || stored === 'dark') {
+    theme = stored;
+  } else {
+    theme = prefersDark.matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = document.getElementById('theme-toggle');
+  if (btn) btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+
+  // Listen for OS preference changes (only when user has not set a manual preference)
+  prefersDark.addEventListener('change', function(e) {
+    if (!localStorage.getItem('asm-theme')) {
+      var t = e.matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      var b = document.getElementById('theme-toggle');
+      if (b) b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    }
+  });
+})();
+
+function toggleTheme() {
+  var current = document.documentElement.getAttribute('data-theme') || 'dark';
+  var next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('asm-theme', next);
+  var btn = document.getElementById('theme-toggle');
+  if (btn) btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+}
+
+// ─── State ─────────────────────────────────────────────────────────────────
+let catalog = null;
+let searchQuery = '';
+let activeCategory = 'all';
+let activeRepo = 'all';
+let verifiedOnly = false;
+let currentPage = 1;
+const PAGE_SIZE = 48;
+let debounceTimer = null;
+
+// ─── URL State ──────────────────────────────────────────────────────────────
+function pushState() {
+  const params = new URLSearchParams();
+  if (searchQuery) params.set('q', searchQuery);
+  if (activeCategory !== 'all') params.set('cat', activeCategory);
+  if (activeRepo !== 'all') params.set('repo', activeRepo);
+  if (verifiedOnly) params.set('verified', '1');
+  if (currentPage > 1) params.set('page', currentPage);
+  const qs = params.toString();
+  history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+}
+
+function readState() {
+  const params = new URLSearchParams(location.search);
+  searchQuery = params.get('q') || '';
+  activeCategory = params.get('cat') || 'all';
+  activeRepo = params.get('repo') || 'all';
+  verifiedOnly = params.get('verified') === '1';
+  currentPage = parseInt(params.get('page'), 10) || 1;
+}
+
+// ─── XSS Helper ────────────────────────────────────────────────────────────
+const escEl = document.createElement('span');
+function esc(str) {
+  escEl.textContent = str || '';
+  return escEl.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ─── Search (mirrors src/skill-index.ts scoring) ───────────────────────────
+const SCORE_NAME_EXACT = 10;
+const SCORE_NAME_PARTIAL = 5;
+const SCORE_DESC_EXACT = 3;
+const SCORE_DESC_PARTIAL = 1;
+
+function tokenize(text) {
+  const tokens = new Set();
+  const words = text.toLowerCase().split(/[\s\-_.,;:()[\]{}"']+/);
+  for (const w of words) {
+    if (w.length >= 2) tokens.add(w);
+  }
+  return tokens;
+}
+
+function scoreSkill(query, skill) {
+  const qt = tokenize(query);
+  const nt = tokenize(skill.name);
+  const dt = tokenize(skill.description);
+  let score = 0;
+  for (const q of qt) {
+    if (nt.has(q)) score += SCORE_NAME_EXACT;
+    if (dt.has(q)) score += SCORE_DESC_EXACT;
+    if (skill.name.toLowerCase().includes(q)) score += SCORE_NAME_PARTIAL;
+    if (skill.description.toLowerCase().includes(q)) score += SCORE_DESC_PARTIAL;
+  }
+  return score;
+}
+
+// ─── Filter & Search ───────────────────────────────────────────────────────
+function getFiltered() {
+  if (!catalog) return [];
+  let results = catalog.skills;
+
+  // Category filter
+  if (activeCategory !== 'all') {
+    results = results.filter(s => s.categories.includes(activeCategory));
+  }
+
+  // Repo filter
+  if (activeRepo !== 'all') {
+    results = results.filter(s => s.owner + '/' + s.repo === activeRepo);
+  }
+
+  // Verified filter
+  if (verifiedOnly) {
+    results = results.filter(s => s.verified === true);
+  }
+
+  // Search
+  if (searchQuery.trim()) {
+    results = results
+      .map(s => ({ skill: s, score: scoreSkill(searchQuery, s) }))
+      .filter(r => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(r => r.skill);
+  }
+
+  return results;
+}
+
+// ─── Render Grid ───────────────────────────────────────────────────────────
+function renderCard(s) {
+  const cmd = 'asm install ' + s.installUrl;
+  const cats = s.categories.map(c => '<span class="badge badge-cat">' + esc(c) + '</span>').join('');
+  const warn = s.allowedTools && s.allowedTools.length > 0
+    ? '<span class="badge badge-warn" tabindex="0" title="Tool access: ' + esc(s.allowedTools.join(', ')) + '">&#x1F527; uses tools</span>'
+    : '';
+  const ver = s.version && s.version !== '0.0.0' ? '<span class="skill-version">v' + esc(s.version) + '</span>' : '';
+  const isOfficial = s.owner === 'anthropics';
+  const isVerified = s.verified === true;
+  const officialBadge = isOfficial ? '<span class="badge badge-official">official</span>' : '';
+  const verifiedBadge = isVerified ? '<span class="badge badge-verified">&#x2713; verified</span>' : '';
+  let cardClass = 'skill-card';
+  if (isOfficial) cardClass += ' official';
+  if (isVerified) cardClass += ' verified';
+
+  return '<article class="' + cardClass + '" data-id="' + esc(s.id) + '" tabindex="0" role="button">'
+    + '<div class="card-header">'
+    + '<span class="skill-name">' + esc(s.name) + '</span>'
+    + '<span class="skill-repo">' + esc(s.owner) + '/' + esc(s.repo) + '</span>'
+    + '</div>'
+    + '<p class="skill-desc">' + esc(s.description) + '</p>'
+    + '<div class="card-footer">'
+    + '<div class="badge-row">' + officialBadge + verifiedBadge + cats + warn + '</div>'
+    + ver
+    + '</div>'
+    + '<div class="install-bar">'
+    + '<span class="install-cmd">' + esc(cmd) + '</span>'
+    + '<button class="copy-btn" data-cmd="' + esc(cmd) + '" onclick="event.stopPropagation();copyCmd(this)">copy</button>'
+    + '</div>'
+    + '</article>';
+}
+
+function renderGrid() {
+  const results = getFiltered();
+  const total = results.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const page = results.slice(start, start + PAGE_SIZE);
+
+  const grid = document.getElementById('skill-grid');
+  if (page.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">&#x2728;</div><p>No skills match your search</p></div>';
+  } else {
+    grid.innerHTML = page.map(renderCard).join('');
+  }
+
+  // Result count
+  const countEl = document.getElementById('result-count');
+  if (searchQuery || activeCategory !== 'all' || activeRepo !== 'all' || verifiedOnly) {
+    countEl.textContent = 'Showing ' + total + ' of ' + catalog.totalSkills + ' skills';
+  } else {
+    countEl.textContent = total + ' skills';
+  }
+
+  renderPagination(total, totalPages);
+}
+
+// ─── Pagination ────────────────────────────────────────────────────────────
+function renderPagination(total, totalPages) {
+  const el = document.getElementById('pagination');
+  if (totalPages <= 1) { el.innerHTML = ''; return; }
+
+  let html = '';
+  html += '<button class="page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' data-page="' + (currentPage - 1) + '">&laquo;</button>';
+
+  const pages = getPaginationRange(currentPage, totalPages);
+  for (const p of pages) {
+    if (p === '...') {
+      html += '<span class="page-ellipsis">...</span>';
+    } else {
+      html += '<button class="page-btn' + (p === currentPage ? ' active' : '') + '" data-page="' + p + '">' + p + '</button>';
+    }
+  }
+
+  html += '<button class="page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' data-page="' + (currentPage + 1) + '">&raquo;</button>';
+  el.innerHTML = html;
+}
+
+function getPaginationRange(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = [];
+  if (current <= 4) {
+    for (let i = 1; i <= 5; i++) pages.push(i);
+    pages.push('...', total);
+  } else if (current >= total - 3) {
+    pages.push(1, '...');
+    for (let i = total - 4; i <= total; i++) pages.push(i);
+  } else {
+    pages.push(1, '...', current - 1, current, current + 1, '...', total);
+  }
+  return pages;
+}
+
+// ─── Modal ─────────────────────────────────────────────────────────────────
+function openModal(skillId) {
+  const skill = catalog.skills.find(s => s.id === skillId);
+  if (!skill) return;
+
+  const cmd = 'asm install ' + skill.installUrl;
+  const cats = skill.categories.map(c => '<span class="badge badge-cat">' + esc(c) + '</span>').join(' ');
+
+  let meta = '';
+  meta += '<span class="meta-label">Status</span><span class="meta-value">' + (skill.verified ? '<span class="badge badge-verified">&#x2713; verified</span>' : '<span class="badge">unverified</span>') + '</span>';
+  if (skill.version && skill.version !== '0.0.0') meta += '<span class="meta-label">Version</span><span class="meta-value">' + esc(skill.version) + '</span>';
+  if (skill.license) meta += '<span class="meta-label">License</span><span class="meta-value">' + esc(skill.license) + '</span>';
+  if (skill.creator) meta += '<span class="meta-label">Creator</span><span class="meta-value">' + esc(skill.creator) + '</span>';
+  if (skill.compatibility) meta += '<span class="meta-label">Compat</span><span class="meta-value">' + esc(skill.compatibility) + '</span>';
+  if (skill.allowedTools && skill.allowedTools.length > 0) meta += '<span class="meta-label">Tools</span><span class="meta-value badge-warn">' + esc(skill.allowedTools.join(', ')) + '</span>';
+  meta += '<span class="meta-label">Repo</span><span class="meta-value"><a href="https://github.com/' + esc(skill.owner) + '/' + esc(skill.repo) + '" target="_blank" rel="noopener">' + esc(skill.owner) + '/' + esc(skill.repo) + '</a></span>';
+  meta += '<span class="meta-label">Categories</span><span class="meta-value">' + cats + '</span>';
+
+  document.getElementById('modal-content').innerHTML =
+    '<div class="modal-name" id="modal-title">' + esc(skill.name) + '</div>'
+    + '<div class="modal-repo">' + esc(skill.owner) + '/' + esc(skill.repo) + '</div>'
+    + '<div class="modal-desc">' + esc(skill.description) + '</div>'
+    + (meta ? '<div class="modal-meta">' + meta + '</div>' : '')
+    + '<div class="modal-install">'
+    + '<code>' + esc(cmd) + '</code>'
+    + '<button class="copy-btn" data-cmd="' + esc(cmd) + '" onclick="copyCmd(this)">copy</button>'
+    + '</div>'
+    + (skill.skillUrl ? '<div class="modal-skill-link"><a href="' + esc(skill.skillUrl) + '" target="_blank" rel="noopener">View SKILL.md on GitHub &rarr;</a></div>' : '');
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modal-close').focus();
+  trapFocus(document.getElementById('modal'));
+}
+
+let lastFocusedCard = null;
+let _focusTrapHandler = null;
+
+function trapFocus(el) {
+  _focusTrapHandler = function(e) {
+    if (e.key !== 'Tab') return;
+    const focusable = el.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  document.addEventListener('keydown', _focusTrapHandler);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if (_focusTrapHandler) {
+    document.removeEventListener('keydown', _focusTrapHandler);
+    _focusTrapHandler = null;
+  }
+  if (lastFocusedCard) {
+    lastFocusedCard.focus();
+    lastFocusedCard = null;
+  }
+}
+
+// ─── Copy ──────────────────────────────────────────────────────────────────
+function copyCmd(btn) {
+  const cmd = btn.getAttribute('data-cmd');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).then(() => showCopied(btn));
+  } else {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = cmd;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopied(btn);
+  }
+}
+
+function showCopied(btn) {
+  btn.textContent = 'copied!';
+  btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = 'copy';
+    btn.classList.remove('copied');
+  }, 1500);
+}
+
+// ─── Init Categories ───────────────────────────────────────────────────────
+function initControls() {
+  // Category tabs
+  const tabsEl = document.getElementById('category-tabs');
+  // Count skills per category
+  const catCounts = {};
+  for (const s of catalog.skills) {
+    for (const c of s.categories) {
+      catCounts[c] = (catCounts[c] || 0) + 1;
+    }
+  }
+
+  const MAX_VISIBLE_CATS = 6;
+  let tabsHtml = '<button class="cat-btn' + (activeCategory === 'all' ? ' active' : '') + '" data-cat="all">All <span class="count">' + catalog.totalSkills + '</span></button>';
+  catalog.categories.forEach(function(cat, i) {
+    const overflow = i >= MAX_VISIBLE_CATS ? ' overflow' : '';
+    tabsHtml += '<button class="cat-btn' + overflow + (activeCategory === cat ? ' active' : '') + '" data-cat="' + esc(cat) + '">' + esc(cat) + ' <span class="count">' + (catCounts[cat] || 0) + '</span></button>';
+  });
+  if (catalog.categories.length > MAX_VISIBLE_CATS) {
+    tabsHtml += '<button class="cat-toggle" id="cat-toggle">+' + (catalog.categories.length - MAX_VISIBLE_CATS) + ' more</button>';
+  }
+  tabsEl.innerHTML = tabsHtml;
+  // Start collapsed unless the active category is in the overflow
+  var activeIdx = catalog.categories.indexOf(activeCategory);
+  if (activeIdx < MAX_VISIBLE_CATS) {
+    tabsEl.classList.add('collapsed');
+  }
+
+  // Repo filter
+  const repoEl = document.getElementById('repo-filter');
+  let repoHtml = '<option value="all">All Repos (' + catalog.totalRepos + ')</option>';
+  for (const r of catalog.repos) {
+    repoHtml += '<option value="' + esc(r.owner + '/' + r.repo) + '">' + esc(r.owner + '/' + r.repo) + ' (' + r.skillCount + ')</option>';
+  }
+  repoEl.innerHTML = repoHtml;
+  repoEl.value = activeRepo;
+
+  // Stats
+  document.getElementById('total-skills').textContent = catalog.totalSkills.toLocaleString();
+  document.getElementById('total-repos').textContent = catalog.totalRepos;
+  document.getElementById('total-categories').textContent = catalog.categories.length;
+  document.getElementById('generated-at').textContent = new Date(catalog.generatedAt).toLocaleDateString();
+
+  // Stars
+  if (catalog.stars > 0) {
+    var starsEl = document.getElementById('gh-stars');
+    starsEl.textContent = catalog.stars.toLocaleString();
+    starsEl.classList.add('visible');
+  }
+
+  // Enable search
+  const searchEl = document.getElementById('search-input');
+  searchEl.disabled = false;
+  searchEl.placeholder = 'Search ' + catalog.totalSkills.toLocaleString() + ' skills...';
+  document.getElementById('search-spinner').classList.add('hidden');
+}
+
+// ─── Event Listeners ───────────────────────────────────────────────────────
+function attachEvents() {
+  // Search with debounce
+  var searchInput = document.getElementById('search-input');
+  var clearBtn = document.getElementById('search-clear');
+  searchInput.addEventListener('input', function(e) {
+    var value = e.target.value;
+    clearBtn.classList.toggle('hidden', !value);
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function() {
+      searchQuery = value;
+      currentPage = 1;
+      renderGrid();
+      pushState();
+    }, 200);
+  });
+  clearBtn.addEventListener('click', function() {
+    searchInput.value = '';
+    searchInput.focus();
+    clearBtn.classList.add('hidden');
+    searchQuery = '';
+    currentPage = 1;
+    renderGrid();
+    pushState();
+  });
+
+  // Category tabs (event delegation)
+  document.getElementById('category-tabs').addEventListener('click', function(e) {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    activeCategory = btn.getAttribute('data-cat');
+    currentPage = 1;
+    // Update active class
+    this.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderGrid();
+    pushState();
+  });
+
+  // Category toggle
+  var toggleBtn = document.getElementById('cat-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      var tabs = document.getElementById('category-tabs');
+      tabs.classList.toggle('collapsed');
+      this.textContent = tabs.classList.contains('collapsed') ? '+' + (catalog.categories.length - 6) + ' more' : 'Show less';
+    });
+  }
+
+  // Repo filter
+  document.getElementById('repo-filter').addEventListener('change', function(e) {
+    activeRepo = e.target.value;
+    currentPage = 1;
+    renderGrid();
+    pushState();
+  });
+
+  // Verified filter
+  var verifiedEl = document.getElementById('verified-filter');
+  verifiedEl.checked = verifiedOnly;
+  verifiedEl.addEventListener('change', function(e) {
+    verifiedOnly = e.target.checked;
+    currentPage = 1;
+    renderGrid();
+    pushState();
+  });
+
+  // Grid card clicks (event delegation)
+  var gridEl = document.getElementById('skill-grid');
+  gridEl.addEventListener('click', function(e) {
+    const card = e.target.closest('.skill-card');
+    if (!card) return;
+    if (e.target.closest('.copy-btn')) return;
+    lastFocusedCard = card;
+    openModal(card.getAttribute('data-id'));
+  });
+  gridEl.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.skill-card');
+    if (!card) return;
+    e.preventDefault();
+    lastFocusedCard = card;
+    openModal(card.getAttribute('data-id'));
+  });
+
+  // Pagination (event delegation)
+  document.getElementById('pagination').addEventListener('click', function(e) {
+    const btn = e.target.closest('.page-btn');
+    if (!btn || btn.disabled) return;
+    currentPage = parseInt(btn.getAttribute('data-page'), 10);
+    renderGrid();
+    pushState();
+    document.getElementById('skill-grid').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Modal close
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Theme toggle
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+  // Keyboard
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+    // Focus search on /
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      document.getElementById('search-input').focus();
+    }
+  });
+}
+
+// ─── Page Navigation ────────────────────────────────────────────────────────
+let currentPageView = 'catalog';
+
+function navigateTo(page) {
+  currentPageView = page;
+  // Update nav active state
+  document.querySelectorAll('.nav-link').forEach(function(link) {
+    link.classList.toggle('active', link.getAttribute('data-page') === page);
+  });
+  // Show/hide pages
+  document.getElementById('page-catalog').classList.toggle('hidden', page !== 'catalog');
+  var docsEl = document.getElementById('page-docs');
+  var bestPracticesEl = document.getElementById('page-best-practices');
+  var changelogEl = document.getElementById('page-changelog');
+  var acknowledgementsEl = document.getElementById('page-acknowledgements');
+  docsEl.classList.toggle('active', page === 'docs');
+  bestPracticesEl.classList.toggle('active', page === 'best-practices');
+  changelogEl.classList.toggle('active', page === 'changelog');
+  acknowledgementsEl.classList.toggle('active', page === 'acknowledgements');
+  // Update hash
+  if (page === 'catalog') {
+    if (location.hash === '#docs' || location.hash === '#best-practices' || location.hash === '#changelog' || location.hash === '#acknowledgements') history.replaceState(null, '', location.pathname + location.search);
+  } else {
+    history.replaceState(null, '', '#' + page);
+  }
+  // Render page content on first visit
+  if (page === 'docs' && !docsEl.innerHTML) { renderDocsPage(); addPreCopyButtons(docsEl); }
+  if (page === 'best-practices' && !bestPracticesEl.innerHTML) { renderBestPracticesPage(); addPreCopyButtons(bestPracticesEl); }
+  if (page === 'changelog' && !changelogEl.innerHTML) { renderChangelogPage(); addPreCopyButtons(changelogEl); }
+  if (page === 'acknowledgements' && !acknowledgementsEl.innerHTML) { renderAcknowledgementsPage(); }
+  window.scrollTo(0, 0);
+}
+
+function handleHashChange() {
+  var hash = location.hash.replace('#', '');
+  if (hash === 'docs' || hash === 'best-practices' || hash === 'changelog' || hash === 'acknowledgements') {
+    navigateTo(hash);
+  } else {
+    navigateTo('catalog');
+  }
+}
+
+window.addEventListener('hashchange', handleHashChange);
+
+// ─── Copy Buttons for Code Blocks ───────────────────────────────────────────
+function addPreCopyButtons(container) {
+  var pres = container.querySelectorAll('pre');
+  for (var i = 0; i < pres.length; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'pre-copy-btn';
+    btn.textContent = 'copy';
+    btn.addEventListener('click', (function(pre) {
+      return function(e) {
+        e.stopPropagation();
+        var text = pre.querySelector('code').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() { showCopied(e.target); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showCopied(e.target);
+        }
+      };
+    })(pres[i]));
+    pres[i].appendChild(btn);
+  }
+}
+
+// ─── Docs Page Content ──────────────────────────────────────────────────────
+function renderDocsPage() {
+  document.getElementById('page-docs').innerHTML =
+    '<h1>Documentation</h1>'
+
+    + '<div class="doc-section">'
+    + '<h2>Getting Started</h2>'
+    + '<h3>Install via npm (recommended)</h3>'
+    + '<pre><code>npm install -g agent-skill-manager</code></pre>'
+    + '<p>Requires <a href="https://bun.sh">Bun</a> &ge; 1.0.0 as the runtime. Install Bun:</p>'
+    + '<pre><code>curl -fsSL https://bun.sh/install | bash</code></pre>'
+    + '<h3>One-liner install</h3>'
+    + '<pre><code>curl -sSL https://raw.githubusercontent.com/luongnv89/agent-skill-manager/main/install.sh | bash</code></pre>'
+    + '<p>Then launch the interactive TUI:</p>'
+    + '<pre><code>asm</code></pre>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>CLI Command Reference</h2>'
+    + '<table>'
+    + '<thead><tr><th>Command</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td><code>asm</code></td><td>Launch interactive TUI</td></tr>'
+    + '<tr><td><code>asm list</code></td><td>List all discovered skills</td></tr>'
+    + '<tr><td><code>asm search &lt;query&gt;</code></td><td>Search by name/description/provider</td></tr>'
+    + '<tr><td><code>asm inspect &lt;name&gt;</code></td><td>Show detailed info for a skill</td></tr>'
+    + '<tr><td><code>asm install &lt;source&gt;</code></td><td>Install a skill from GitHub</td></tr>'
+    + '<tr><td><code>asm uninstall &lt;name&gt;</code></td><td>Remove a skill (with confirmation)</td></tr>'
+    + '<tr><td><code>asm init &lt;name&gt;</code></td><td>Scaffold a new skill with SKILL.md template</td></tr>'
+    + '<tr><td><code>asm link &lt;path&gt;</code></td><td>Symlink a local skill for live development</td></tr>'
+    + '<tr><td><code>asm audit</code></td><td>Detect duplicate skills</td></tr>'
+    + '<tr><td><code>asm audit security &lt;name&gt;</code></td><td>Run security audit on a skill</td></tr>'
+    + '<tr><td><code>asm stats</code></td><td>Show aggregate skill metrics dashboard</td></tr>'
+    + '<tr><td><code>asm export</code></td><td>Export skill inventory as JSON manifest</td></tr>'
+    + '<tr><td><code>asm index ingest &lt;repo&gt;</code></td><td>Index a skill repo for searching</td></tr>'
+    + '<tr><td><code>asm index search &lt;query&gt;</code></td><td>Search indexed skills</td></tr>'
+    + '<tr><td><code>asm index list</code></td><td>List indexed repositories</td></tr>'
+    + '<tr><td><code>asm index remove &lt;repo&gt;</code></td><td>Remove a repo from the index</td></tr>'
+    + '<tr><td><code>asm config show</code></td><td>Print current config</td></tr>'
+    + '<tr><td><code>asm config edit</code></td><td>Open config in $EDITOR</td></tr>'
+    + '<tr><td><code>asm config reset</code></td><td>Reset config to defaults</td></tr>'
+    + '</tbody></table>'
+
+    + '<h3>Global Options</h3>'
+    + '<table>'
+    + '<thead><tr><th>Flag</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td><code>-h, --help</code></td><td>Show help for any command</td></tr>'
+    + '<tr><td><code>-v, --version</code></td><td>Print version and exit</td></tr>'
+    + '<tr><td><code>--json</code></td><td>Output as JSON (list, search, inspect, audit)</td></tr>'
+    + '<tr><td><code>-s, --scope &lt;scope&gt;</code></td><td>Filter: global, project, or both</td></tr>'
+    + '<tr><td><code>--sort &lt;field&gt;</code></td><td>Sort by: name, version, or location</td></tr>'
+    + '<tr><td><code>-y, --yes</code></td><td>Skip confirmation prompts</td></tr>'
+    + '<tr><td><code>--no-color</code></td><td>Disable ANSI colors</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Installing Skills from GitHub</h2>'
+    + '<p>Install skills directly from GitHub repositories:</p>'
+    + '<pre><code>asm install github:user/my-skill\n'
+    + 'asm install github:user/my-skill#v1.0.0 -p claude\n'
+    + 'asm install github:user/skills --path skills/code-review\n'
+    + 'asm install github:user/skills --all -p claude -y</code></pre>'
+
+    + '<h3>Install Flags</h3>'
+    + '<table>'
+    + '<thead><tr><th>Flag</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td><code>-p, --tool &lt;name&gt;</code></td><td>Target tool (claude, codex, cursor, etc.)</td></tr>'
+    + '<tr><td><code>--name &lt;name&gt;</code></td><td>Override skill directory name</td></tr>'
+    + '<tr><td><code>--path &lt;subdir&gt;</code></td><td>Install a specific skill from a subdirectory</td></tr>'
+    + '<tr><td><code>--all</code></td><td>Install all skills found in the repo</td></tr>'
+    + '<tr><td><code>-t, --transport &lt;mode&gt;</code></td><td>Transport: https, ssh, or auto</td></tr>'
+    + '<tr><td><code>-f, --force</code></td><td>Overwrite if skill already exists</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Installing Skills from Local Files</h2>'
+    + '<p>You can install skills from a local directory on your machine. The directory must contain a valid <code>SKILL.md</code> file.</p>'
+
+    + '<h3>Install from a local path</h3>'
+    + '<pre><code>asm install ./path/to/my-skill</code></pre>'
+    + '<p>Absolute and home-relative paths are also supported:</p>'
+    + '<pre><code>asm install /absolute/path/to/skill\n'
+    + 'asm install ~/my-skills/awesome-skill</code></pre>'
+
+    + '<h3>Install to a specific agent</h3>'
+    + '<pre><code>asm install ./my-skill -p claude</code></pre>'
+
+    + '<h3>Symlink for live development</h3>'
+    + '<p>Instead of copying, use <code>asm link</code> to create a symlink. Changes to the source files are reflected immediately in the agent — no reinstall needed:</p>'
+    + '<pre><code>asm link ./my-skill -p claude</code></pre>'
+    + '<p>This is the fastest iteration loop for skill development. Edit your <code>SKILL.md</code>, and the agent picks up changes on the next run.</p>'
+
+    + '<h3>Local install vs link</h3>'
+    + '<table>'
+    + '<thead><tr><th></th><th><code>install</code></th><th><code>link</code></th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td>Method</td><td>Copies files to agent directory</td><td>Creates a symlink</td></tr>'
+    + '<tr><td>Live updates</td><td>No — must reinstall</td><td>Yes — changes reflected immediately</td></tr>'
+    + '<tr><td>Best for</td><td>Final deployment</td><td>Active development</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>SKILL.md Specification</h2>'
+    + '<p>Every skill is a directory containing a <code>SKILL.md</code> file with YAML frontmatter:</p>'
+    + '<pre><code>---\n'
+    + 'name: my-skill\n'
+    + 'description: "A short description of what this skill does"\n'
+    + 'license: "MIT"\n'
+    + 'compatibility: "Claude Code, Codex"\n'
+    + 'allowed-tools: Bash Read Grep Glob WebFetch\n'
+    + 'effort: medium\n'
+    + 'metadata:\n'
+    + '  version: 1.0.0\n'
+    + '  creator: "Your Name"\n'
+    + '---</code></pre>'
+
+    + '<h3>Frontmatter Fields</h3>'
+    + '<table>'
+    + '<thead><tr><th>Field</th><th>Required</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td><code>name</code></td><td>yes</td><td>Unique skill identifier</td></tr>'
+    + '<tr><td><code>description</code></td><td>yes</td><td>One-line summary shown in listings</td></tr>'
+    + '<tr><td><code>license</code></td><td>no</td><td>SPDX license identifier</td></tr>'
+    + '<tr><td><code>compatibility</code></td><td>no</td><td>Comma-separated compatible AI agents</td></tr>'
+    + '<tr><td><code>allowed-tools</code></td><td>no</td><td>Space-delimited tool names the skill uses</td></tr>'
+    + '<tr><td><code>effort</code></td><td>no</td><td>Effort level: low, medium, high, or max</td></tr>'
+    + '<tr><td><code>metadata.version</code></td><td>no</td><td>Semver version (defaults to 0.0.0)</td></tr>'
+    + '<tr><td><code>metadata.creator</code></td><td>no</td><td>Author name and optional email</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Supported Agent Tools</h2>'
+    + '<p><code>asm</code> ships with 17 built-in providers, all enabled by default:</p>'
+    + '<table>'
+    + '<thead><tr><th>Tool</th><th>Global Path</th><th>Project Path</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td>Claude Code</td><td><code>~/.claude/skills/</code></td><td><code>.claude/skills/</code></td></tr>'
+    + '<tr><td>Codex</td><td><code>~/.codex/skills/</code></td><td><code>.codex/skills/</code></td></tr>'
+    + '<tr><td>OpenClaw</td><td><code>~/.openclaw/skills/</code></td><td><code>.openclaw/skills/</code></td></tr>'
+    + '<tr><td>Agents</td><td><code>~/.agents/skills/</code></td><td><code>.agents/skills/</code></td></tr>'
+    + '<tr><td>Cursor</td><td><code>~/.cursor/rules/</code></td><td><code>.cursor/rules/</code></td></tr>'
+    + '<tr><td>Windsurf</td><td><code>~/.windsurf/rules/</code></td><td><code>.windsurf/rules/</code></td></tr>'
+    + '<tr><td>Cline</td><td><code>~/Documents/Cline/Rules/</code></td><td><code>.clinerules/</code></td></tr>'
+    + '<tr><td>Roo Code</td><td><code>~/.roo/rules/</code></td><td><code>.roo/rules/</code></td></tr>'
+    + '<tr><td>Continue</td><td><code>~/.continue/rules/</code></td><td><code>.continue/rules/</code></td></tr>'
+    + '<tr><td>GitHub Copilot</td><td><code>~/.github/instructions/</code></td><td><code>.github/instructions/</code></td></tr>'
+    + '<tr><td>Aider</td><td><code>~/.aider/skills/</code></td><td><code>.aider/skills/</code></td></tr>'
+    + '<tr><td>OpenCode</td><td><code>~/.config/opencode/skills/</code></td><td><code>.opencode/skills/</code></td></tr>'
+    + '<tr><td>Zed</td><td><code>~/.config/zed/prompt_overrides/</code></td><td><code>.zed/rules/</code></td></tr>'
+    + '<tr><td>Augment</td><td><code>~/.augment/rules/</code></td><td><code>.augment/rules/</code></td></tr>'
+    + '<tr><td>Amp</td><td><code>~/.amp/skills/</code></td><td><code>.amp/skills/</code></td></tr>'
+    + '<tr><td>Gemini CLI</td><td><code>~/.gemini/skills/</code></td><td><code>.gemini/skills/</code></td></tr>'
+    + '<tr><td>Google Antigravity</td><td><code>~/.antigravity/skills/</code></td><td><code>.antigravity/skills/</code></td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Configuration</h2>'
+    + '<p>Config file is created at <code>~/.config/agent-skill-manager/config.json</code> on first run with 17 default providers.</p>'
+    + '<pre><code>asm config show     # Print current config\n'
+    + 'asm config edit     # Open in $EDITOR\n'
+    + 'asm config reset    # Reset to defaults</code></pre>'
+    + '<p>Disable a provider by setting <code>"enabled": false</code> in the config. Add custom skill directories via <code>customPaths</code>.</p>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Creating Your Own Skills</h2>'
+    + '<h3>Typical workflow</h3>'
+    + '<ol>'
+    + '<li><strong>Scaffold</strong> &mdash; <code>asm init my-skill -p claude</code></li>'
+    + '<li>Edit your <code>SKILL.md</code></li>'
+    + '<li><strong>Link for live testing</strong> &mdash; <code>asm link ./my-skill -p claude</code></li>'
+    + '<li>Test with your AI agent</li>'
+    + '<li><strong>Security audit</strong> &mdash; <code>asm audit security my-skill</code></li>'
+    + '<li><strong>Verify metadata</strong> &mdash; <code>asm inspect my-skill</code></li>'
+    + '<li>Push to GitHub</li>'
+    + '<li><strong>Verify install flow</strong> &mdash; <code>asm install github:you/my-skill</code></li>'
+    + '</ol>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>TUI Keyboard Shortcuts</h2>'
+    + '<table>'
+    + '<thead><tr><th>Key</th><th>Action</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td><code>&uarr;/&darr;</code> or <code>j/k</code></td><td>Navigate skill list</td></tr>'
+    + '<tr><td><code>Enter</code></td><td>View skill details</td></tr>'
+    + '<tr><td><code>d</code></td><td>Uninstall selected skill</td></tr>'
+    + '<tr><td><code>/</code></td><td>Search / filter skills</td></tr>'
+    + '<tr><td><code>Esc</code></td><td>Back / clear filter / close dialog</td></tr>'
+    + '<tr><td><code>Tab</code></td><td>Cycle scope: Global → Project → Both</td></tr>'
+    + '<tr><td><code>s</code></td><td>Cycle sort: Name → Version → Location</td></tr>'
+    + '<tr><td><code>r</code></td><td>Refresh / rescan skills</td></tr>'
+    + '<tr><td><code>c</code></td><td>Open configuration</td></tr>'
+    + '<tr><td><code>a</code></td><td>Audit duplicates</td></tr>'
+    + '<tr><td><code>q</code></td><td>Quit</td></tr>'
+    + '</tbody></table>'
+    + '</div>';
+}
+
+// ─── Best Practices Page Content ─────────────────────────────────────────────
+function renderBestPracticesPage() {
+  document.getElementById('page-best-practices').innerHTML =
+    '<h1>Best Practices for Creating Agent Skills</h1>'
+    + '<p>A curated resource hub aggregating the best guides, official documentation, community resources, and practical advice for skill authors.</p>'
+
+    + '<div class="doc-section">'
+    + '<h2>Key Principles</h2>'
+    + '<ol>'
+    + '<li><strong>Be concise</strong> &mdash; Keep SKILL.md focused. Agents have limited context windows; every token counts.</li>'
+    + '<li><strong>Progressive disclosure</strong> &mdash; Start with the essential instructions, then layer in detail only when needed.</li>'
+    + '<li><strong>Minimize degrees of freedom</strong> &mdash; Give the agent a clear, narrow path. Ambiguity leads to unpredictable behavior.</li>'
+    + '<li><strong>Use structured metadata</strong> &mdash; Fill in frontmatter fields (name, description, compatibility, allowed-tools) so discovery and tooling work correctly.</li>'
+    + '<li><strong>Test with real agents</strong> &mdash; Use <code>asm link</code> for live iteration and verify the skill works end-to-end before publishing.</li>'
+    + '<li><strong>Scope tools carefully</strong> &mdash; Only declare the tools your skill actually needs in <code>allowed-tools</code>.</li>'
+    + '<li><strong>Include examples</strong> &mdash; Show the agent what good output looks like. Concrete examples beat abstract rules.</li>'
+    + '<li><strong>Version your skills</strong> &mdash; Use semver in <code>metadata.version</code> so users can pin and track changes.</li>'
+    + '</ol>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Official Anthropic Resources</h2>'
+    + '<table>'
+    + '<thead><tr><th>#</th><th>Source</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td>1</td><td><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Extend Claude with skills &mdash; Claude Code Docs</a></td>'
+    + '<td>Official documentation covering SKILL.md structure, frontmatter reference, skill directories, auto-discovery, argument passing, and subagent execution</td></tr>'
+    + '<tr><td>2</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Skill authoring best practices &mdash; Claude API Docs</a></td>'
+    + '<td>Official guide on writing effective SKILL.md files: conciseness, degrees of freedom, progressive disclosure, metadata tips, and testing</td></tr>'
+    + '<tr><td>3</td><td><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents for the real world with Agent Skills</a></td>'
+    + '<td>Anthropic engineering deep-dive on skill anatomy, progressive disclosure design, context window management, and evaluation methodology</td></tr>'
+    + '<tr><td>4</td><td><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective Harnesses for Long-Running Agents</a></td>'
+    + '<td>Engineering guide on building reliable long-running agent workflows &mdash; init scripts, progress tracking, multi-context-window patterns</td></tr>'
+    + '<tr><td>5</td><td><a href="https://github.com/anthropics/claude-code/blob/main/plugins/plugin-dev/skills/agent-development/references/agent-creation-system-prompt.md" target="_blank" rel="noopener">agent-creation-system-prompt.md &mdash; anthropics/claude-code</a></td>'
+    + '<td>Anthropic\'s own reference system prompt for agent creation &mdash; a first-party skill authoring example</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Community Guides &amp; Resources</h2>'
+    + '<table>'
+    + '<thead><tr><th>#</th><th>Source</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td>6</td><td><a href="https://github.com/mgechev/skills-best-practices" target="_blank" rel="noopener">mgechev/skills-best-practices</a></td>'
+    + '<td>Comprehensive best practices guide for writing Claude Code agent skills</td></tr>'
+    + '<tr><td>7</td><td><a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">hesreallyhim/awesome-claude-code</a></td>'
+    + '<td>Curated list of skills, hooks, slash commands, agent orchestrators, and plugins for Claude Code</td></tr>'
+    + '<tr><td>8</td><td><a href="https://github.com/VoltAgent/awesome-agent-skills" target="_blank" rel="noopener">VoltAgent/awesome-agent-skills</a></td>'
+    + '<td>Collection of 1000+ agent skills from official dev teams (Anthropic, Vercel, Stripe, Cloudflare, Sentry, etc.)</td></tr>'
+    + '<tr><td>9</td><td><a href="https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/" target="_blank" rel="noopener">Claude Code Customization Guide &mdash; alexop.dev</a></td>'
+    + '<td>Practical walkthrough of all four customization layers (CLAUDE.md, slash commands, subagents, skills) with real-world examples</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Templates &amp; Reference Implementations</h2>'
+    + '<p>Study these real-world skill repositories to see best practices in action:</p>'
+    + '<table>'
+    + '<thead><tr><th>#</th><th>Repository</th><th>Description</th></tr></thead>'
+    + '<tbody>'
+    + '<tr><td>1</td><td><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a></td>'
+    + '<td>Official Anthropic skill collection &mdash; the gold-standard reference for SKILL.md structure, metadata, and tool scoping</td></tr>'
+    + '<tr><td>2</td><td><a href="https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev/skills" target="_blank" rel="noopener">anthropics/claude-code skills</a></td>'
+    + '<td>First-party skills shipped with Claude Code &mdash; agent development, code review, and more</td></tr>'
+    + '<tr><td>3</td><td><a href="https://github.com/mgechev/skills-best-practices" target="_blank" rel="noopener">mgechev/skills-best-practices</a></td>'
+    + '<td>Comprehensive best practices template with annotated SKILL.md examples</td></tr>'
+    + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="doc-section">'
+    + '<h2>Quick-Start Workflow</h2>'
+    + '<p>For a step-by-step workflow from scaffolding to publishing, see the '
+    + '<a href="#docs" onclick="navigateTo(\'docs\');return false;">Creating Your Own Skills</a> '
+    + 'section in the Docs page.</p>'
+    + '</div>';
+}
+
+// ─── Changelog Page Content ─────────────────────────────────────────────────
+function renderChangelogPage() {
+  document.getElementById('page-changelog').innerHTML =
+    '<h1>Changelog</h1>'
+    + '<p>All notable changes to <code>agent-skill-manager</code>. '
+    + 'Based on <a href="https://keepachangelog.com/">Keep a Changelog</a>, '
+    + 'adhering to <a href="https://semver.org/">Semantic Versioning</a>.</p>'
+    + '<p><a href="https://github.com/luongnv89/agent-skill-manager/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">View full changelog on GitHub &rarr;</a></p>'
+
+    + renderChangelogEntry('1.19.0', '2026-03-28', [
+      { tag: 'added', items: [
+        'Add <code>asm bundle</code> command with five subcommands (<code>create</code>, <code>install</code>, <code>list</code>, <code>show</code>, <code>remove</code>) for reusable skill collections',
+        'Remember user tool selection across runs — pre-checked defaults on subsequent interactive prompts',
+        'Support linking multiple skills from the same folder via <code>asm link</code>',
+        'Add <code>Imbad0202/academic-research-skills</code> to curated skill index — 4 new academic workflow skills'
+      ]},
+      { tag: 'docs', items: [
+        'Add Best Practices page to website with curated resources for skill authors'
+      ]}
+    ])
+
+    + renderChangelogEntry('1.18.0', '2026-03-28', [
+      { tag: 'added', items: [
+        'Add <code>alirezarezvani/claude-skills</code> to curated skill index — 451 new skills across engineering, marketing, product, compliance, C-level advisory, and more'
+      ]},
+      { tag: 'docs', items: [
+        'Update skill count from 2,600+ to 2,800+ across README, website, and OG image',
+        'Update Open-Source Skill Collections table with refreshed skill counts'
+      ]}
+    ])
+
+    + renderChangelogEntry('1.17.0', '2026-03-26', [
+      { tag: 'added', items: [
+        'Acknowledgements section to README and landing page with contributor cards, avatars, PR counts, and dependency cards'
+      ]},
+      { tag: 'fixed', items: [
+        'Handle Windows backslash path separators in skill name extraction',
+        'Load acknowledgements from JSON source of truth',
+        'Fix PR count mismatch and improve data sync'
+      ]},
+      { tag: 'changed', items: [
+        'Expand E2E coverage — 87 to 139 tests across Node and Bun runners'
+      ]}
+    ])
+
+    + renderChangelogEntry('1.16.0', '2026-03-25', [
+      { tag: 'added', items: [
+        '<code>asm import</code> command for restoring skills from exported JSON manifests with <code>--force</code>, <code>--scope</code>, and <code>--json</code> flags',
+        'Match count and install hints to <code>asm search</code> available skills output'
+      ]},
+      { tag: 'fixed', items: [
+        'Handle <code>--json</code> flag on empty manifest import'
+      ]},
+      { tag: 'changed', items: [
+        'Reorder provider list by priority and default-check agents'
+      ]}
+    ])
+
+    + renderChangelogEntry('1.15.1', '2026-03-25', [
+      { tag: 'added', items: [
+        'Gemini CLI and Google Antigravity as built-in providers'
+      ]},
+      { tag: 'docs', items: [
+        'Update skill count from 1,700+ to 2,600+'
+      ]}
+    ])
+
+    + renderChangelogEntry('1.15.0', '2026-03-24', [
+      { tag: 'added', items: [
+        '4 new skill sources added to curated index',
+        'Verified badge to skills during ingestion',
+        'Light/dark theme toggle to skill catalog',
+        'Docs page, changelog page, and version display on website',
+        'Copy buttons to docs page code blocks',
+        'Installing Skills from Local Files documentation section',
+        'Master-cai/Research-Paper-Writing-Skills to curated skill index'
+      ]},
+      { tag: 'fixed', items: [
+        'Website: enforce 44px touch targets and 12px min font sizes',
+        'Website: improve touch targets, font sizes, and overflow handling',
+        'Website: make catalog page fully responsive on mobile',
+        'Website: theme remaining hardcoded colors and improve contrast',
+        'Website: address theme review feedback',
+        'Verified-badge: address review feedback',
+        'Add trailing newline to .gitignore',
+        'Remove hardcoded path and fix maxdepth in skill-index-updater',
+        'Website: rebuild changelog from GitHub releases as source of truth',
+        'Website: add missing versions to changelog page',
+        'Website: address review feedback for docs/changelog pages',
+        'Installer: update picker test for deselected defaults'
+      ]}
+    ])
+    + renderChangelogEntry('1.14.0', '2026-03-24', [
+      { tag: 'added', items: [
+        'Skill catalog website with search, category filters, and one-click install commands',
+        'SEO optimization, AI bot indexing (<code>llms.txt</code>, <code>robots.txt</code>), and Google Analytics',
+        'Redesign logo as The Nexus — hub-and-spoke skill graph brand identity',
+        'GitHub star count and SKILL.md link on catalog website',
+        'Usability review improvements and Nexus logo update for catalog',
+        '<code>.skill-lock.json</code> to track installed skills with integrity hashes',
+        'Re-index existing repos with <code>compatibility</code> and <code>allowedTools</code> fields',
+        '6 new skill sources added to index',
+        'Scope selection step for global/project install'
+      ]},
+      { tag: 'fixed', items: [
+        'Null-skills validation bug in lock module',
+        'Git identity in <code>getCommitHash</code> test for CI compatibility',
+        'Correct step counter in install flow'
+      ]}
+    ])
+    + renderChangelogEntry('1.13.1', '2026-03-23', [
+      { tag: 'fixed', items: [
+        'Node.js v25 compatibility: resolve <code>ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING</code>',
+        'Cross-runtime TUI support: <code>bun:ffi</code> shim with real FFI on Bun, no-op stubs on Node.js',
+        'Auto re-exec with Bun for interactive TUI mode when running on Node.js',
+        'Clean <code>dist/</code> before build to prevent stale chunks'
+      ]}
+    ])
+    + renderChangelogEntry('1.13.0', '2026-03-23', [
+      { tag: 'added', items: [
+        'Parse and display all 6 SKILL.md frontmatter fields: name, description, license, compatibility, allowed-tools, metadata',
+        '<code>allowed-tools</code> risk coloring in CLI and TUI (red for Bash/Write/Edit, yellow for WebFetch/WebSearch)',
+        'Warning line for skills with high-risk tools',
+        '<code>license</code>, <code>compatibility</code>, and <code>allowedTools</code> in <code>--json</code> output'
+      ]},
+      { tag: 'fixed', items: [
+        '<code>asm index search --json</code> now includes compatibility and allowedTools fields',
+        'TUI detail overlay height accounts for warning row'
+      ]}
+    ])
+    + renderChangelogEntry('1.12.0', '2026-03-23', [
+      { tag: 'added', items: [
+        'MiniMax-AI/skills repo to curated skill index — 10 new skills',
+        'Enrich skill-index with license/creator metadata and filter flags',
+        'Extract curated skill repos into <code>data/skill-index-resources.json</code>',
+        '<code>effort</code> field in SKILL.md frontmatter',
+        'E2E tests and multi-job CI pipeline for Node 18/20/22'
+      ]},
+      { tag: 'fixed', items: [
+        'Stub <code>bun:ffi</code> at build time for Node.js compatibility',
+        'Scope unit-tests CI job to <code>src/</code> to exclude E2E tests'
+      ]}
+    ])
+    + renderChangelogEntry('1.11.0', '2026-03-21', [
+      { tag: 'added', items: [
+        'Interactive checkbox picker for multi-skill install (navigate with &uarr;/&darr;, toggle with Space, select all with <code>a</code>)',
+        'Search/filter in checkbox picker for long lists',
+        'Interactive checkbox picker for provider selection during config',
+        'Support Vercel skills CLI install format',
+        'Support installing skills from local folder paths',
+        'Wave 1 provider expansion — 8 new providers, <code>$EDITOR</code> config fix, creator column',
+        'Rename user-facing "Provider" to "Tool" in CLI and TUI'
+      ]},
+      { tag: 'fixed', items: [
+        'Change shebang to <code>node</code> for npm global install compatibility',
+        'Skill detail TUI description overflow',
+        'Guard ingester/audit against local paths and restrict tilde expansion',
+        'Checkbox picker re-render cursor positioning'
+      ]}
+    ])
+    + renderChangelogEntry('1.10.0', '2026-03-18', [
+      { tag: 'added', items: [
+        '<code>asm index</code> command with bundled pre-indexed skill data for fast offline discovery',
+        'Support nested metadata blocks in SKILL.md frontmatter (dot notation: <code>metadata.version</code>)',
+        '<code>resolveVersion()</code> helper for consistent version resolution',
+        'Updated <code>asm init</code> scaffold template with metadata block format'
+      ]},
+      { tag: 'fixed', items: [
+        'Duplicate install names in multi-skill installs',
+        'Valid JSON for <code>asm audit security --all --json</code> when no skills found',
+        'Upgrade <code>actions/checkout</code> to v5 for Node.js 20 deprecation'
+      ]}
+    ])
+    + renderChangelogEntry('1.9.0', '2026-03-14', [
+      { tag: 'added', items: [
+        'Support GitHub subfolder URLs for <code>asm install</code> and <code>asm audit security</code>',
+        '<code>github:owner/repo#ref:path</code> shorthand syntax for subfolder installs',
+        '<code>resolveSubpath()</code> using <code>git ls-remote</code> to disambiguate branches from paths'
+      ]}
+    ])
+    + renderChangelogEntry('1.8.3', '2026-03-14', [
+      { tag: 'fixed', items: ['Replace Unicode box-drawing characters with ASCII equivalents for terminal compatibility'] }
+    ])
+    + renderChangelogEntry('1.8.2', '2026-03-14', [
+      { tag: 'added', items: [
+        'Redesigned security audit report with compact 4-zone layout',
+        'Deduplicate matches so same file:line appears once per category',
+        'Group matches by file for compact rendering',
+        'Aggregate critical/warning/info counts in threat summary'
+      ]}
+    ])
+    + renderChangelogEntry('1.8.1', '2026-03-14', [
+      { tag: 'fixed', items: ['Duplicate skill removal now creates symlinks to the kept instance instead of just deleting'] }
+    ])
+    + renderChangelogEntry('1.8.0', '2026-03-14', [
+      { tag: 'added', items: [
+        '<code>--transport &lt;https|ssh|auto&gt;</code> flag for private GitHub repos via SSH',
+        '<code>asm audit security</code> subcommand for scanning dangerous patterns',
+        '<code>--all</code> flag for <code>asm audit security</code> to audit all installed skills',
+        'Audit remote GitHub skills before installing'
+      ]}
+    ])
+    + renderChangelogEntry('1.7.0', '2026-03-13', [
+      { tag: 'added', items: [
+        'YAML frontmatter validation for SKILL.md files using the <code>yaml</code> library',
+        'Detect and report <code>invalid-yaml</code> warnings in <code>asm inspect</code> and <code>asm list</code>'
+      ]}
+    ])
+    + renderChangelogEntry('1.6.2', '2026-03-13', [
+      { tag: 'fixed', items: [
+        'Suppress "fatal: not a git repository" stderr noise outside git repos',
+        'Fix 7 failing tests to match new grouped CLI output format from v1.6.0'
+      ]}
+    ])
+    + renderChangelogEntry('1.6.1', '2026-03-13', [
+      { tag: 'fixed', items: ['Replace Unicode bar chart characters with ASCII-safe chars in <code>asm stats</code>'] }
+    ])
+    + renderChangelogEntry('1.6.0', '2026-03-13', [
+      { tag: 'added', items: [
+        'Default grouped list view with colored <code>[Provider]</code> badges',
+        '<code>--flat</code> flag for list and search commands',
+        '<code>-p/--provider</code> filter on list and search',
+        'Stats dashboard with ASCII bar charts',
+        'Provider-specific colors throughout CLI output',
+        'Summary footer on <code>list</code> output',
+        'Practical examples in all subcommand <code>--help</code> texts',
+        'Actionable error hints and audit hints'
+      ]},
+      { tag: 'changed', items: [
+        'Paths shortened with <code>~</code> prefix throughout all CLI output',
+        'Inspect output uses lighter header style with provider badges',
+        '<code>stats --json</code> omits <code>perSkillDiskBytes</code> by default'
+      ]}
+    ])
+    + renderChangelogEntry('1.5.1', '2026-03-13', [
+      { tag: 'fixed', items: [
+        'Compact batch install output with progress counter',
+        'Replace Unicode characters with ASCII-safe equivalents',
+        'Fix process hang after interactive provider selection'
+      ]}
+    ])
+    + renderChangelogEntry('1.5.0', '2026-03-13', [
+      { tag: 'added', items: [
+        '<code>asm install -p all</code> to install across all enabled providers',
+        'Primary provider receives files; others get relative symlinks',
+        'Interactive provider picker includes "All providers" option'
+      ]}
+    ])
+    + renderChangelogEntry('1.4.1', '2026-03-13', [
+      { tag: 'added', items: [
+        'Accept plain HTTPS GitHub URLs for install',
+        'Support for <code>.git</code> suffix, <code>/tree/branch</code> paths, and trailing slashes'
+      ]},
+      { tag: 'fixed', items: ['Type annotations to fix implicit any errors'] }
+    ])
+    + renderChangelogEntry('1.4.0', '2026-03-13', [
+      { tag: 'added', items: [
+        '<code>asm install github:user/repo</code> command',
+        '<code>--verbose</code> / <code>-V</code> flag for debug output',
+        'Node.js compatibility layer, config backup, semver sort',
+        '<code>export</code>, <code>init</code>, <code>stats</code>, <code>link</code> commands and skill health warnings'
+      ]},
+      { tag: 'fixed', items: ['Pin @opentui/core to exact version 0.1.87 for stability'] }
+    ])
+    + renderChangelogEntry('1.3.0', '2026-03-11', [
+      { tag: 'added', items: [
+        'Symlink-aware duplicate detection',
+        '<code>realPath</code> field on scanned skills via <code>fs.realpath()</code>'
+      ]},
+      { tag: 'changed', items: ['Audit deduplicates by resolved real path, preferring non-symlink entries'] }
+    ])
+    + renderChangelogEntry('1.2.0', '2026-03-11', [
+      { tag: 'added', items: [
+        'Build step (<code>bun run build</code>) for npm distribution',
+        'Build script with version and commit hash injection',
+        '<code>prepublishOnly</code> script for auto-build before publish'
+      ]},
+      { tag: 'changed', items: ['Bin entry points reference bundled <code>dist/</code> instead of raw TypeScript'] },
+      { tag: 'fixed', items: ['Version display works in both development and production modes'] }
+    ])
+    + renderChangelogEntry('1.1.0', '2026-03-11', [
+      { tag: 'added', items: [
+        'Non-interactive CLI mode with <code>asm</code> shorthand command',
+        'Duplicate skill audit — detect and remove duplicates across providers (<code>asm audit</code>)',
+        'JSON output support (<code>--json</code>) for CLI commands',
+        'One-command install script (<code>curl | bash</code>)',
+        'TUI audit overlay with two-phase workflow'
+      ]},
+      { tag: 'changed', items: ['Rebranded project to agent-skill-manager'] },
+      { tag: 'fixed', items: ['Bun global bin PATH handling and alias creation in installer'] }
+    ])
+    + renderChangelogEntry('1.0.0', '2026-03-11', [
+      { tag: 'added', items: [
+        'Interactive TUI dashboard built with OpenTUI and Bun',
+        'Multi-agent support: Claude Code, Codex, OpenClaw, and generic Agents',
+        'Configurable providers via <code>~/.config/agent-skill-manager/config.json</code>',
+        'Global and project scope filtering with Tab cycling',
+        'Real-time search and sort (by name, version, location)',
+        'Detailed skill view with SKILL.md frontmatter metadata',
+        'Safe uninstall with confirmation dialog and full removal plan',
+        'In-TUI config editor — toggle providers on/off',
+        'Pre-commit hooks, GitHub Actions CI, 63 unit tests'
+      ]}
+    ]);
+}
+
+var VALID_TAGS = { added: true, changed: true, fixed: true };
+
+function renderChangelogEntry(version, date, sections) {
+  var html = '<div class="changelog-version">v' + esc(version) + '</div>'
+    + '<div class="changelog-date">' + esc(date) + '</div>';
+  for (var i = 0; i < sections.length; i++) {
+    var s = sections[i];
+    // Only allow known tag values for CSS class safety
+    var tagClass = VALID_TAGS[s.tag] ? s.tag : 'added';
+    html += '<span class="changelog-tag ' + tagClass + '">' + esc(s.tag.charAt(0).toUpperCase() + s.tag.slice(1)) + '</span>';
+    html += '<ul>';
+    for (var j = 0; j < s.items.length; j++) {
+      // Items are trusted HTML from hardcoded changelog content only.
+      // Never pass external/user-supplied data as items.
+      html += '<li>' + s.items[j] + '</li>';
+    }
+    html += '</ul>';
+  }
+  return html;
+}
+
+// ─── Acknowledgements Page Content ──────────────────────────────────────────
+// The single source of truth for acknowledgements data is website/data/acknowledgements.json.
+// This function fetches data from that JSON file at runtime — no hardcoded copies here.
+async function renderAcknowledgementsPage() {
+  var target = document.getElementById('page-acknowledgements');
+  // Set loading state immediately so the !innerHTML guard in navigateTo() prevents duplicate fetches.
+  target.innerHTML = '<h1>Acknowledgements</h1><p>Loading&hellip;</p>';
+
+  try {
+    var res = await fetch('data/acknowledgements.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var data = await res.json();
+  } catch (err) {
+    target.innerHTML = '<h1>Acknowledgements</h1>'
+      + '<div class="empty-state"><div class="empty-icon">&#x26a0;</div>'
+      + '<p>Could not load acknowledgements data: ' + esc(err.message) + '</p></div>';
+    return;
+  }
+
+  var contributors = data.contributors || [];
+  var deps = data.dependencies || [];
+
+  var html = '<h1>Acknowledgements</h1>'
+    + '<p>ASM is built with the help of amazing contributors and open-source libraries. This page gives credit where credit is due.</p>';
+
+  // Contributors section
+  html += '<h2>Contributors</h2>'
+    + '<p>Thank you to everyone who has contributed to agent-skill-manager.</p>'
+    + '<div class="contributor-grid">';
+
+  for (var i = 0; i < contributors.length; i++) {
+    var c = contributors[i];
+    var prLinks = '';
+    for (var j = 0; j < c.prs.length; j++) {
+      if (j > 0) prLinks += ' ';
+      prLinks += '<a href="https://github.com/luongnv89/agent-skill-manager/pull/' + esc(String(c.prs[j])) + '" target="_blank" rel="noopener">#' + esc(String(c.prs[j])) + '</a>';
+    }
+    html += '<div class="contributor-card">'
+      + '<img class="contributor-avatar" src="' + esc(c.avatar) + '" alt="' + esc(c.login) + '" loading="lazy" />'
+      + '<div class="contributor-info">'
+      + '<a class="contributor-handle" href="https://github.com/' + esc(c.login) + '" target="_blank" rel="noopener">@' + esc(c.login) + '</a>'
+      + '<div class="contributor-stats">' + esc(String(c.prs.length)) + ' merged PR' + (c.prs.length !== 1 ? 's' : '') + '</div>'
+      + '<div class="contributor-prs">' + prLinks + '</div>'
+      + '</div>'
+      + '</div>';
+  }
+
+  html += '</div>';
+
+  // Dependencies section
+  html += '<h2>Dependencies</h2>'
+    + '<p>The open-source libraries that ASM depends on in production.</p>'
+    + '<div class="dep-grid">';
+
+  for (var k = 0; k < deps.length; k++) {
+    var d = deps[k];
+    html += '<div class="dep-card">'
+      + '<a class="dep-name" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.name) + '</a>'
+      + '<span class="dep-version">' + esc(d.version) + '</span>'
+      + '<div class="dep-desc">' + esc(d.desc) + '</div>'
+      + '</div>';
+  }
+
+  html += '</div>';
+
+  target.innerHTML = html;
+}
+
+// ─── Boot ──────────────────────────────────────────────────────────────────
+async function boot() {
+  try {
+    const res = await fetch('catalog.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    catalog = await res.json();
+    readState();
+    initControls();
+    attachEvents();
+    renderGrid();
+    // Restore search input from URL state
+    document.getElementById('search-input').value = searchQuery;
+    if (searchQuery) document.getElementById('search-clear').classList.remove('hidden');
+    // Set version from catalog
+    if (catalog.version) {
+      document.getElementById('header-version').textContent = 'v' + catalog.version;
+    }
+    // Handle initial hash navigation
+    handleHashChange();
+  } catch (err) {
+    document.getElementById('skill-grid').innerHTML =
+      '<div class="empty-state"><div class="empty-icon">&#x26a0;</div><p>Failed to load catalog: ' + esc(err.message) + '</p></div>';
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
